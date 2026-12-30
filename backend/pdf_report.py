@@ -271,17 +271,24 @@ def _suite_chart(data_points, key, title, weak_label):
     for d in data_points:
         r = d.get(key, {}) or {}
         ran = bool(r.get('total')) and not r.get('error')
+        # Dieharder reports a count of skipped tests; TestU01 a list of skipped batteries.
+        skipped = r.get('skipped', len(r.get('insufficient_tests', []) or []))
+        if isinstance(skipped, list):
+            batteries = dict.fromkeys(s['battery'] for s in skipped)
+            note = f"{', '.join(batteries)} not run" if batteries else ''
+        else:
+            note = f"{skipped} tests lacked data" if skipped else ''
         rows.append({
             'name': format_short_name(d['method']),
             'pass': r.get('pass', 0) if ran else 0,
             'weak': r.get('weak', 0) if ran else 0,
             'fail': r.get('fail', 0) if ran else 0,
-            'skipped': r.get('skipped', len(r.get('insufficient_tests', []) or [])),
+            'note': note,
             'ran': ran,
         })
     full = max([r['pass'] + r['weak'] + r['fail'] for r in rows if r['ran']] or [1])
     rows.sort(key=lambda r: (r['ran'], r['pass']))
-    any_skipped = any(r['skipped'] for r in rows if r['ran'])
+    any_skipped = any(r['note'] for r in rows if r['ran'])
 
     names = [r['name'] for r in rows]
     passes = [r['pass'] for r in rows]
@@ -302,8 +309,8 @@ def _suite_chart(data_points, key, title, weak_label):
             ax.text(r['pass'] / 2, i, str(r['pass']), ha='center', va='center', color='white', fontweight='bold', fontsize=9)
         elif not r['ran']:
             ax.text(full / 2, i, 'insufficient data', ha='center', va='center', color='white', fontweight='bold', fontsize=9)
-        if r['ran'] and r['skipped']:
-            ax.text(r['pass'] + r['weak'] + r['fail'] + full * 0.01, i, f"{r['skipped']} tests lacked data",
+        if r['ran'] and r['note']:
+            ax.text(r['pass'] + r['weak'] + r['fail'] + full * 0.01, i, r['note'],
                     va='center', fontsize=8, color='#666666')
 
     ax.set_yticks(y)
