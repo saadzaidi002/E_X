@@ -51,7 +51,8 @@ MAX_WORKERS = int(os.environ.get("RNG_MAX_WORKERS", min(os.cpu_count() or 4, 4))
 # TestU01 and Dieharder need far more data than the analysis window (Dieharder
 # reads hundreds of MB per test), so they run on the whole uploaded file: each
 # extractor is streamed over it in STREAM_CHUNK_BITS segments into a temp file.
-# The segment size is a multiple of every extractor's block size.
+# The segment size is a multiple of every extractor's block size except the
+# 255-bit BCH corrector, which drops 1 bit per segment.
 DEEP_SUITES = ("testu01", "dieharder")
 STREAM_CHUNK_BITS = 2 ** 24
 RAW_METHOD = "Raw (Baseline)"

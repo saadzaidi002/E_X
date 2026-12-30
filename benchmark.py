@@ -9,10 +9,10 @@ from Extractors import Extractors
 # The 5 methods
 methods_to_test = [
     Extractors.lhl_extractor,
-    Extractors.goldreich_levin,
+    Extractors.dichtl_h,
     Extractors.chor_goldreich,
     Extractors.trevisan_extractor,
-    Extractors.quantum_proof_extractor
+    Extractors.lacharme_bch
 ]
 
 sizes = [1000, 5000, 10000, 20000, 50000, 100000, 200000]

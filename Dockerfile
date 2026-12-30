@@ -16,6 +16,7 @@ RUN pip install --no-cache-dir -r backend/requirements.txt
 
 # Copy python files from root and backend
 COPY *.py ./
+COPY seed.hex ./
 COPY backend/ ./backend/
 RUN sh backend/testu01/build.sh
 

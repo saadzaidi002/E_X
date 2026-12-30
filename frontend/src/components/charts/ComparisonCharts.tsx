@@ -37,11 +37,11 @@ const formatShortName = (name: string) => {
   let short = name.replace(/\u2013/g, '-').replace(/^\d+\.\s*/, '');
   short = short.replace(/Extractor|Extraction|Method|Hash|Matrix/ig, '').trim();
   if (short.includes('Leftover Hash Lemma')) return 'LHL';
-  if (short.includes('Quantum-Proof Strong')) return 'Quantum';
-  if (short.includes('Goldreich-Levin')) return 'Goldreich-L.';
+  if (short.includes('Lacharme')) return 'Lacharme-BCH';
+  if (short.includes('Dichtl')) return 'Dichtl-H';
   if (short.includes('Chor-Goldreich')) return 'Chor-G.';
   if (short.includes('Juels-Wattenberg')) return 'Juels-W.';
-  if (short.includes('Hadamard')) return 'Hadamard';
+  if (short.includes('Dodis')) return 'Dodis';
   if (short.includes('Modular Arithmetic')) return 'Modular';
   if (short.includes('Toeplitz')) return 'Toeplitz';
   if (short.includes('Elias')) return 'Elias';

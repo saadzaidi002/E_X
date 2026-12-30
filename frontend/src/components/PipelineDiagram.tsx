@@ -43,7 +43,7 @@ export function PipelineDiagram() {
       icon: <Network className="w-5 h-5 mb-2" />,
       color: "bg-fuchsia-600 text-white shadow-fuchsia-500/20",
       itemColor: "bg-fuchsia-100/80 text-fuchsia-800 border-fuchsia-200",
-      items: ["Toeplitz", "Hadamard", "Polynomial", "Modular Arithmetic"]
+      items: ["Toeplitz", "Dodis (Hadamard)", "Polynomial", "Modular Arithmetic"]
     },
     {
       title: "Mixing Methods",
@@ -57,7 +57,7 @@ export function PipelineDiagram() {
       icon: <Rocket className="w-5 h-5 mb-2" />,
       color: "bg-indigo-600 text-white shadow-indigo-500/20",
       itemColor: "bg-indigo-100/80 text-indigo-800 border-indigo-200",
-      items: ["Trevisan", "Quantum-Proof", "Goldreich-Levin", "Chor-Goldreich"]
+      items: ["Trevisan", "Lacharme BCH", "Dichtl H", "Chor-Goldreich"]
     }
   ];
 

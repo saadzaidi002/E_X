@@ -26,11 +26,11 @@ def format_short_name(name):
     for word in ["Extractor", "Extraction", "Method", "Hash", "Matrix"]:
         short = short.replace(word, "").replace(word.lower(), "").strip()
     if "Leftover Hash Lemma" in name: return "LHL"
-    if "Quantum-Proof Strong" in name: return "Quantum"
-    if "Goldreich-Levin" in name: return "Goldreich-L."
+    if "Lacharme" in name: return "Lacharme-BCH"
+    if "Dichtl" in name: return "Dichtl-H"
     if "Chor-Goldreich" in name: return "Chor-G."
     if "Juels-Wattenberg" in name: return "Juels-W."
-    if "Hadamard" in name: return "Hadamard"
+    if "Dodis" in name: return "Dodis"
     if "Modular Arithmetic" in name: return "Modular"
     if "Toeplitz" in name: return "Toeplitz"
     if "Elias" in name: return "Elias"
