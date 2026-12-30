@@ -131,6 +131,10 @@ def create_word_report():
     add_paragraph("It proudly highlights the affiliation with the NED University of Engineering and Technology (Department of Physics & Centre for Quantum Technologies). Finally, it acknowledges the dedicated Research Team driving the initiative, including supervisor Dr. Roohi Zafar, co-supervisors and co-PIs, CQT Dr. Tahir Malik and Dr. Muhammad Kamran, and core developer Syed Muhammad Saad Hussain Zaidi.")
     add_image(r"g:\RNG Extractors\Report\About.png", 6.0)
 
+    # 6. Credits
+    add_heading("6. Credits", 1)
+    add_paragraph("The NIST SP 800-22 tests in this project build on randomness_testsuite by stevenang (https://github.com/stevenang/randomness_testsuite), an open-source Python implementation released under the MIT License.")
+
     document.save(output_docx)
     print("Word Report generated successfully.")
 

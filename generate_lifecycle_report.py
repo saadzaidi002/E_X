@@ -65,7 +65,7 @@ def create_lifecycle_report():
     add_paragraph("<b>Objective:</b> To establish a verified, mathematically sound library of 20 randomness extraction techniques alongside an in-memory implementation of the NIST SP 800-22 statistical test battery.")
     
     add_heading("1.1. The NIST SP 800-22 Test Suite Implementation", heading2_style)
-    add_paragraph("Rather than relying on the official NIST C-binary executable, which requires heavy file I/O operations and context switching, the team developed an in-memory test suite utilizing the SciPy and NumPy libraries. This was a critical architectural decision to ensure the later web dashboard could perform real-time evaluations.")
+    add_paragraph("Rather than relying on the official NIST C-binary executable, which requires heavy file I/O operations and context switching, the project uses an in-memory test suite based on the SciPy and NumPy libraries. The NIST SP 800-22 tests in this project build on randomness_testsuite by stevenang (https://github.com/stevenang/randomness_testsuite), an open-source Python implementation released under the MIT License. This was a critical architectural decision to ensure the later web dashboard could perform real-time evaluations.")
     
     add_heading("1.1.1 Approximate Entropy Test (ApproximateEntropy.py)", heading3_style)
     add_paragraph("<b>Functionality:</b> Evaluates the frequency of all possible overlapping m-bit patterns to determine if the sequence oscillation implies non-randomness.")
