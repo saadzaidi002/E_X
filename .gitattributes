@@ -3,3 +3,8 @@
 *.png filter=lfs diff=lfs merge=lfs -text
 *.docx filter=lfs diff=lfs merge=lfs -text
 *.sh text eol=lf
+
+# The site images are stored as normal files: a Vercel build without Git LFS
+# gets LFS pointers, and the invalid icon.png fails the whole build.
+frontend/public/*.png -filter -diff -merge -text
+frontend/src/app/*.png -filter -diff -merge -text
