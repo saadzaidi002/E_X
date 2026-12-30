@@ -7,32 +7,54 @@ sdk: docker
 pinned: false
 ---
 
-# ⚠️ CONFIDENTIAL — All Rights Reserved
+# RNG Extractors
 
-This repository and all of its contents — including but not limited to source code, algorithms, documentation, assets, and any associated materials — are the **exclusive intellectual property** of the author(s).
+A web app that takes raw bits from a random number generator, runs them through 20 randomness extraction methods, and compares the results with statistical tests.
 
----
+Live site: https://rne-tan.vercel.app
 
-## 🚫 Unauthorized Use Is Strictly Prohibited
+## What it does
 
-- **Do not** copy, reproduce, distribute, or modify any part of this codebase.
-- **Do not** use any portion of this project in personal, academic, or commercial work without **explicit written permission** from the author(s).
-- **Do not** fork, clone, or mirror this repository for any purpose other than authorized review.
+- Accepts `.bin` files or `.txt` files of 0s and 1s
+- Runs any of 20 extractors, including Toeplitz hashing, Trevisan, SHA-256 and Von Neumann
+- Tests the output with NIST SP 800-22, TestU01, Dieharder and compression tests
+- Measures entropy, bias and throughput
+- Exports a PDF report and the extracted bits
 
-## ⚖️ Legal Notice
+NIST results need at least 1,000,000 bits after extraction. TestU01 and Dieharder need much larger files.
 
-Any unauthorized reproduction, redistribution, or use of this material — in whole or in part — is a **violation of applicable copyright and intellectual property laws** and will be met with **strict legal action**.
+## Run it locally
 
-This includes, but is not limited to:
-- Submitting this work (or derivatives of it) as your own in any academic or professional setting.
-- Incorporating any code, logic, or design patterns from this project into another project without authorization.
-- Sharing access credentials or repository contents with third parties.
+You need Python 3.12 and Node.js.
 
-## 📩 Contact
+Backend, from the project folder:
 
-If you wish to request permission for any use of this code, please contact the author directly.
+```
+pip install -r backend/requirements.txt
+cd backend
+python -m uvicorn main:app --host 127.0.0.1 --port 8000
+```
 
----
+Frontend, in a second terminal:
 
-**© 2025 – Present. All Rights Reserved.**
+```
+cd frontend
+npm install
+npm run dev
+```
 
+Then open http://localhost:3000. The frontend looks for the backend at `http://localhost:8000`. Set `NEXT_PUBLIC_API_URL` to use another address.
+
+TestU01 and Dieharder are Linux programs. The Dockerfile installs both. On Windows, the backend runs them through WSL with Ubuntu, where they have to be installed separately.
+
+## The seed file
+
+The seeded extractors 2, 15 and 18 read their seed from `seed.hex`. The copy here is public. If you need the seed to be secret, replace it with your own.
+
+## Credits
+
+The original NIST test modules and desktop interface come from [randomness_testsuite](https://github.com/stevenang/randomness_testsuite) by stevenang, released under the MIT License.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
